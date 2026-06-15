@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Govardhanan K S - Resume</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            color: #2d2d2d;
+            line-height: 1.4;
+            font-size: 9pt;
+        }
+        .page {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            min-height: 100vh;
+        }
+        /* LEFT SIDEBAR */
+        .sidebar {
+            background: #1a2332;
+            color: #e8e8e8;
+            padding: 30px 20px;
+        }
+        .profile-pic {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            margin: 0 auto 14px auto;
+            border: 3px solid #3d6b8a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .sidebar-name {
+            font-size: 18pt;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+        .sidebar-title {
+            font-size: 8.5pt;
+            color: #7fb3d3;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+        .sidebar-section {
+            margin-bottom: 18px;
+        }
+        .sidebar-section-title {
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #7fb3d3;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #2d4a5e;
+        }
+        .contact-item {
+            font-size: 8pt;
+            margin-bottom: 6px;
+            color: #d0d0d0;
+            word-break: break-all;
+        }
+        .contact-item .label {
+            color: #7fb3d3;
+            font-weight: 600;
+            display: block;
+            font-size: 7pt;
+            text-transform: uppercase;
+            margin-bottom: 1px;
+        }
+        /* Skills in sidebar */
+        .skill-tag {
+            display: inline-block;
+            background: #243447;
+            color: #c8dce8;
+            font-size: 7.5pt;
+            padding: 3px 7px;
+            border-radius: 3px;
+            margin: 2px 1px;
+            border: 1px solid #2d4a5e;
+        }
+        /* Education in sidebar */
+        .sidebar-edu-item {
+            margin-bottom: 10px;
+        }
+        .sidebar-edu-title {
+            font-size: 8pt;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+        .sidebar-edu-school {
+            font-size: 7.5pt;
+            color: #a0a0a0;
+            font-style: italic;
+        }
+        .sidebar-edu-date {
+            font-size: 7pt;
+            color: #7fb3d3;
+        }
+        /* Cert in sidebar */
+        .cert-badge {
+            background: #243447;
+            border: 1px solid #3d6b8a;
+            border-radius: 5px;
+            padding: 8px 10px;
+            text-align: center;
+        }
+        .cert-badge .cert-name {
+            font-size: 8.5pt;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .cert-badge .cert-issuer {
+            font-size: 7pt;
+            color: #7fb3d3;
+            margin-top: 2px;
+        }
+        /* Languages sidebar */
+        .lang-item {
+            font-size: 8pt;
+            color: #d0d0d0;
+            margin-bottom: 3px;
+            padding-left: 10px;
+            position: relative;
+        }
+        .lang-item::before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #7fb3d3;
+            font-size: 5pt;
+            top: 3px;
+        }
+        /* RIGHT MAIN CONTENT */
+        .main {
+            padding: 28px 30px;
+        }
+        .main-section {
+            margin-bottom: 16px;
+        }
+        .main-section-title {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: #1a2332;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            padding-bottom: 4px;
+            border-bottom: 2px solid #1a2332;
+            position: relative;
+        }
+        .main-section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #3498db;
+        }
+        /* Summary */
+        .summary {
+            font-size: 8.5pt;
+            color: #444;
+            line-height: 1.55;
+            text-align: justify;
+        }
+        .summary strong {
+            color: #1a2332;
+        }
+        /* Jobs */
+        .job {
+            margin-bottom: 12px;
+            padding-left: 12px;
+            border-left: 2px solid #e0e0e0;
+        }
+        .job:hover {
+            border-left-color: #3498db;
+        }
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1px;
+        }
+        .job-title {
+            font-size: 9.5pt;
+            font-weight: 700;
+            color: #1a2332;
+        }
+        .job-date {
+            font-size: 8pt;
+            color: #3498db;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .job-company {
+            font-size: 8.5pt;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .job ul {
+            padding-left: 0;
+            list-style-type: none;
+        }
+        .job ul li {
+            font-size: 8.5pt;
+            color: #444;
+            margin-bottom: 3px;
+            line-height: 1.45;
+            position: relative;
+            padding-left: 10px;
+        }
+        .job ul li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-size: 10pt;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        /* Projects Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 14px;
+        }
+        .project-chip {
+            background: #f0f7fc;
+            border: 1px solid #d4e6f1;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 8pt;
+            color: #333;
+        }
+        .project-chip strong {
+            color: #1a2332;
+            font-size: 8.5pt;
+        }
+        .project-chip .project-desc {
+            color: #666;
+            font-size: 7.5pt;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <!-- LEFT SIDEBAR -->
+        <div class="sidebar">
+            <img src="profile-pic.jpeg" alt="Govardhanan K S" class="profile-pic">
+            <div class="sidebar-name">Govardhanan<br>K S</div>
+            <div class="sidebar-title">Site Reliability Engineer<br>Observability & Platform Engineer</div>
+
+            <!-- Contact -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Contact</div>
+                <div class="contact-item">
+                    <span class="label">Location</span>Chennai, India
+                </div>
+                <div class="contact-item">
+                    <span class="label">Email</span>ksgovardhanan1@gmail.com
+                </div>
+                <div class="contact-item">
+                    <span class="label">Phone</span>+91-8220286068
+                </div>
+                <div class="contact-item">
+                    <span class="label">LinkedIn</span>linkedin.com/in/govardhanan-ks
+                </div>
+                <div class="contact-item">
+                    <span class="label">Portfolio</span>govardhanan.epizy.com
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Technical Skills</div>
+                <span class="skill-tag">Linux Administration</span>
+                <span class="skill-tag">Kubernetes</span>
+                <span class="skill-tag">Docker</span>
+                <span class="skill-tag">Grafana</span>
+                <span class="skill-tag">Prometheus</span>
+                <span class="skill-tag">Elastic Stack</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Go</span>
+                <span class="skill-tag">Bash/Shell</span>
+                <span class="skill-tag">AWS</span>
+                <span class="skill-tag">GCP</span>
+                <span class="skill-tag">Terraform</span>
+                <span class="skill-tag">Helm</span>
+                <span class="skill-tag">ArgoCD</span>
+                <span class="skill-tag">Jenkins</span>
+                <span class="skill-tag">GitHub Actions</span>
+                <span class="skill-tag">CI/CD</span>
+                <span class="skill-tag">Distributed Tracing</span>
+                <span class="skill-tag">VPC & Networking</span>
+                <span class="skill-tag">FinOps</span>
+                <span class="skill-tag">Incident Mgmt</span>
+                <span class="skill-tag">Jira</span>
+                <span class="skill-tag">Confluence</span>
+            </div>
+
+            <!-- Certification -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Certification</div>
+                <div class="cert-badge">
+                    <div class="cert-name">CKA</div>
+                    <div class="cert-issuer">Certified Kubernetes Administrator<br>The Linux Foundation / CNCF</div>
+                </div>
+            </div>
+
+            <!-- Education -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Education</div>
+                <div class="sidebar-edu-item">
+                    <div class="sidebar-edu-title">M.Tech. Computing Systems & Infrastructure</div>
+                    <div class="sidebar-edu-date">2025 – Present (Pursuing)</div>
+                </div>
+                <div class="sidebar-edu-item">
+                    <div class="sidebar-edu-title">B.E. Computer Science</div>
+                    <div class="sidebar-edu-school">Coimbatore Institute of Technology</div>
+                    <div class="sidebar-edu-date">Jul 2017 – Jun 2020</div>
+                </div>
+                <div class="sidebar-edu-item">
+                    <div class="sidebar-edu-title">Diploma in ECE</div>
+                    <div class="sidebar-edu-date">Jun 2015 – Mar 2017</div>
+                </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Languages</div>
+                <div class="lang-item">English</div>
+                <div class="lang-item">Tamil</div>
+                <div class="lang-item">Telugu</div>
+            </div>
+        </div>
+
+        <!-- RIGHT MAIN CONTENT -->
+        <div class="main">
+            <!-- Summary -->
+            <div class="main-section">
+                <div class="main-section-title">Professional Summary</div>
+                <p class="summary">
+                    Results-driven Site Reliability Engineer with <strong>6.5+ years of experience</strong> specializing in designing, building, and operating enterprise-grade observability platforms across hybrid infrastructures (on-prem, AWS, GCP). Expert in Linux system administration, Kubernetes cluster management (GKE, EKS, RKE, on-prem), and observability platforms including Prometheus, Elastic Stack, Grafana, and distributed tracing systems. Proven track record in troubleshooting complex production issues, leading technical outage bridges, FinOps, capacity planning, and cost optimization across multi-cloud environments.
+                </p>
+            </div>
+
+            <!-- Experience -->
+            <div class="main-section">
+                <div class="main-section-title">Experience</div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div class="job-title">Site Reliability Engineer / DevOps Engineer III</div>
+                        <div class="job-date">Oct 2024 – Present</div>
+                    </div>
+                    <div class="job-company">Comcast India Engineering Center I LLP (Sky) — Chennai</div>
+                    <ul>
+                        <li>Managed the Comcast Observability Platform (COP) — centralized observability for distributed systems ensuring high availability and actionable visibility for production environments.</li>
+                        <li>Led TSA (Telecom Security Act) initiative — processed telecom device data with strict data security, compliance, and governance standards.</li>
+                        <li>Contributed to Antipiracy (nProbe) project — administered Prometheus, Elastic Stack, and OpenSearch, tuning alerts and dashboards for incident detection.</li>
+                        <li>Managed hybrid infrastructure (cloud + on-premise), optimizing performance, scalability, and security for critical services.</li>
+                        <li>Led technical outage bridges, engaging resources and driving issues to closure with minimal customer impact.</li>
+                        <li>Implemented cost optimization initiatives reducing infrastructure expenses while maintaining reliability.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div class="job-title">Site Reliability Engineer / DevOps Engineer II</div>
+                        <div class="job-date">Nov 2022 – Oct 2024</div>
+                    </div>
+                    <div class="job-company">Comcast India Engineering Center I LLP (Sky) — Chennai</div>
+                    <ul>
+                        <li>Managed Grafana platform (SWE & Group Observability) for multiple Sky teams — dashboards, alerts, and self-service observability for production monitoring.</li>
+                        <li>Led DE-Monitoring project (06/2023 – 03/2024) — coordinated UK and DE stakeholders for consistent monitoring standards and data-shipping pipelines.</li>
+                        <li>Maintained BMC Discovery infrastructure (01/2024 – 10/2025), supporting availability and operational continuity.</li>
+                        <li>Engineered metrics/log enrichment pipelines using Vector, Fluentd, FluentBit — reducing MTTR with context-rich telemetry.</li>
+                        <li>Led Sky Contact Center audit visits (Bangalore & Mumbai) — diagnosed Citrix issues using Hyperion platform (network latency, Windows Events 12 & 10, RADAR tickets). Collaborated with Network, Citrix, Service Desk, and Incident & Change Management teams.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div class="job-title">Cloud Engineer</div>
+                        <div class="job-date">Feb 2022 – Nov 2022</div>
+                    </div>
+                    <div class="job-company">Ankercloud Technologies Pvt. Ltd — Coimbatore</div>
+                    <ul>
+                        <li>Provisioned AWS and GCP cloud infrastructure; deployed containerized applications using Docker, Kubernetes (ECS Fargate, EKS, GKE).</li>
+                        <li>Performed K8s workload migrations using Velero with zero data loss. Defined IaC using Terraform and CloudFormation.</li>
+                        <li>Built CI/CD pipelines with AWS CodePipeline and Jenkins for automated build, test, and deploy workflows.</li>
+                    </ul>
+                </div>
+
+                <div class="job">
+                    <div class="job-header">
+                        <div class="job-title">Site Reliability Engineer</div>
+                        <div class="job-date">Oct 2020 – Jan 2022</div>
+                    </div>
+                    <div class="job-company">Ankercloud Technologies Pvt. Ltd — Bangalore</div>
+                    <ul>
+                        <li>Deployed monitoring solutions (Site24x7, New Relic, CloudWatch, Prometheus, Grafana) across multi-client environments.</li>
+                        <li>Managed support tickets via Freshservice/ClickUp ensuring SLA compliance. Automated routine processes with Python and Bash.</li>
+                        <li>Participated in on-call rotation; collaborated with dev teams on structured logging and alerting best practices.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Projects -->
+            <div class="main-section">
+                <div class="main-section-title">Project Contributions at Comcast/Sky</div>
+                <div class="projects-grid">
+                    <div class="project-chip"><strong>SWE</strong><br><span class="project-desc">Site-Wide Engineering observability</span></div>
+                    <div class="project-chip"><strong>Group Observability</strong><br><span class="project-desc">Enterprise-wide standardization</span></div>
+                    <div class="project-chip"><strong>DE-Monitoring</strong><br><span class="project-desc">Grafana & data shipping (DE)</span></div>
+                    <div class="project-chip"><strong>BMC Discovery</strong><br><span class="project-desc">Infrastructure management</span></div>
+                    <div class="project-chip"><strong>Antipiracy / nProbe</strong><br><span class="project-desc">Antipiracy monitoring systems</span></div>
+                    <div class="project-chip"><strong>TSA</strong><br><span class="project-desc">Telecom Security Act compliance</span></div>
+                    <div class="project-chip"><strong>COP</strong><br><span class="project-desc">Comcast Observability Platform</span></div>
+                    <div class="project-chip"><strong>COP</strong><br><span class="project-desc">OSS LOKI</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
